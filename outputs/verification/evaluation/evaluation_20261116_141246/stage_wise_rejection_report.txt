@@ -1,0 +1,35 @@
+==========================================================================================
+STAGE-WISE REJECTION REPORT
+==========================================================================================
+
+Total non-accepted images: 52
+
+Stage                              Total     Registered     Unregistered
+---------------------------------------------------------------------------
+Artifact loading                       0              0                0
+Input validation                       0              0                0
+Muzzle preprocessing                   0              0                0
+Image quality                         26             26                0
+Normalization                          0              0                0
+Biometric quality                      0              0                0
+Embedding extraction                   0              0                0
+SVM prediction                        26              8               18
+Graph execution                        0              0                0
+Unknown                                0              0                0
+
+REJECTION TYPES
+---------------------------------------------------------------------------
+All: {'svm_ambiguous': 26, 'quality_rejection': 26}
+Registered: {'svm_ambiguous': 8, 'quality_rejection': 26}
+Unregistered: {'svm_ambiguous': 18}
+
+REJECTION REASONS
+---------------------------------------------------------------------------
+
+SVM prediction
+  26: SVM prediction was ambiguous.
+
+Image quality
+  21: Image is too blurry
+  4: Image resolution too low
+  1: Aspect ratio outside allowed range | Image resolution too low

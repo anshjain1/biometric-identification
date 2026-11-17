@@ -1,0 +1,111 @@
+## Algorithm: Unregistered-Aware Constrained SVM Threshold Optimization
+
+**Input:**
+- \(D_{train}\): Registered cattle training dataset.
+- \(D_{val}\): Registered cattle validation dataset.
+- \(D_{unreg}\): Unregistered cattle calibration dataset.
+- \(T\): Set of candidate separation thresholds.
+- \(A_{target}\): Minimum accepted accuracy (1.00).
+- \(FAR_{target}\): Maximum image-level FAR (0.05).
+- \(C_{min}\): Minimum registered coverage (0.05).
+
+**Output:**
+- Optimal separation threshold \(t^*\).
+
+```text
+Algorithm: Unregistered-Aware Constrained SVM Threshold Optimization
+
+1.  Train SVM using registered training dataset D_train.
+
+2.  Extract SVM decision scores for all images in D_val
+    and D_unreg.
+
+3.  For each image x in D_val and D_unreg:
+
+       a. Identify the highest SVM score S1(x).
+       b. Identify the second-highest SVM score S2(x).
+       c. Calculate separation margin:
+
+              M(x) = S1(x) - S2(x)
+
+       d. Store the top-1 predicted cattle identity.
+
+4.  Initialize an empty set of feasible thresholds F.
+
+5.  FOR each threshold t in T:
+
+       a. Evaluate registered validation images:
+
+              Accept x if M(x) >= t.
+
+              Calculate:
+                  Accepted Accuracy
+                  Registered Coverage
+
+       b. Evaluate unregistered calibration images:
+
+              Accept x if M(x) >= t.
+
+              Calculate:
+                  Image-level FAR
+                  Cattle-level FAR
+
+       c. Check threshold constraints:
+
+              IF Accepted Accuracy >= A_target
+                 AND Image-level FAR <= FAR_target
+                 AND Registered Coverage >= C_min:
+
+                     Add (t, Coverage, FAR,
+                          Accepted Accuracy) to F.
+
+6.  IF F is empty:
+
+       Report that no threshold satisfies all constraints.
+       STOP.
+
+7.  Select the threshold with maximum registered coverage:
+
+       t* = argmax Coverage(t), for t in F.
+
+8.  Save the selected threshold and corresponding
+    evaluation metrics in chosen_tsep.json.
+
+9.  Return t*.
+
+END Algorithm.
+```
+
+### Mathematical formulation
+
+The threshold selection problem is:
+
+\[
+\boxed{t^*=\arg\max_{t\in T} Coverage(t)}
+\]
+
+Subject to:
+
+\[
+AcceptedAccuracy(t)\geq 1.00
+\]
+
+\[
+FAR_{image}(t)\leq 0.05
+\]
+
+\[
+Coverage(t)\geq 0.05
+\]
+
+### Result obtained in your implementation
+
+| Parameter | Value |
+|---|---:|
+| Selected threshold | 0.25 |
+| Accepted accuracy | 100% |
+| Registered coverage | 98.51% |
+| Image-level FAR | 3.45% |
+| Cattle-level FAR | 14.29% |
+
+**Note for your BTP:** Cattle-level FAR is calculated and reported but is not currently an optimization constraint. The algorithm optimizes registered coverage subject to accepted accuracy and image-level FAR constraints.

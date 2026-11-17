@@ -1,0 +1,35 @@
+### Software Requirements and Dependencies
+
+The cattle biometric registration system was developed and tested using Python 3.10.12 on Ubuntu Linux.
+
+The project uses the following libraries and frameworks:
+
+| Library / Framework | Version | Purpose |
+|---|---|---|
+| Python | 3.10.12 | Programming language |
+| Package	Version	Purpose
+Triton	3.8.0	GPU computing
+Scikit-learn	1.7.2	Evaluation metrics
+LangGraph	1.2.20	Verification workflow
+Ultralytics	8.4.146	YOLO object detection
+TensorFlow	2.21.0	Embedding extraction
+Package	Previous version
+NumPy	1.26.4
+Pandas	2.3.3
+SciPy	1.15.3
+Matplotlib	3.5.1
+Seaborn	0.13.2
+PyTorch	2.14.0
+Torchvision	0.29.0
+OpenCV	4.10.0.84
+Pillow	9.0.1
+Joblib	1.6.0
+NetworkX	3.4.2
+h5py	3.14.0
+PyWavelets	1.8.0
+Requests	2.34.2
+Pydantic	2.14.2
+LangChain Core	1.7.6
+LangGraph Checkpoint	4.3.1
+LangGraph Prebuilt	1.1.1
+LangGraph SDK	0.4.13

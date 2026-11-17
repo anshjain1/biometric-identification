@@ -1,0 +1,127 @@
+Now this is a much fairer comparison because **both thresholds were evaluated on exactly the same test dataset**.
+
+Both runs have:
+- 563 total images
+- 543 registered images
+- 20 unregistered images
+- 269 registered cattle IDs
+- 10 unregistered cattle IDs
+- 26 image-quality rejections
+
+The only intended difference is the SVM separation threshold.
+
+## 1. Overall performance comparison
+
+| Metric | t = 0.18 | t = 0.25 | Better |
+|---|---:|---:|---|
+| Accepted images | 519 | 511 | 0.18 |
+| Correct identifications | 514 | 508 | 0.18 |
+| Incorrect acceptances | 5 | 3 | 0.25 |
+| Non-accepted images | 44 | 52 | 0.18 |
+| Overall correct identification rate | 91.30% | 90.23% | 0.18 |
+| Coverage | 92.18% | 90.76% | 0.18 |
+| Accuracy among accepted | 99.04% | 99.41% | 0.25 |
+
+**Interpretation:** The 0.25 threshold is more conservative. It accepts fewer images but makes fewer incorrect identifications.
+
+## 2. Registered cattle performance
+
+| Metric | t = 0.18 | t = 0.25 |
+|---|---:|---:|
+| Total registered images | 543 | 543 |
+| Accepted | 515 | 509 |
+| Correctly accepted | 514 | 508 |
+| Incorrectly accepted | 1 | 1 |
+| Not accepted | 28 | 34 |
+| Accuracy among accepted | 99.8058% | 99.8035% |
+| Correct identification rate over all registered images | 94.6593% | 93.5543% |
+| Rejection rate | 5.1565% | 6.2615% |
+
+Both thresholds have almost identical accuracy among accepted registered images.
+
+However, **t = 0.18 performs better for registered cattle** because it correctly identifies six more registered images without increasing the number of incorrect registered acceptances.
+
+## 3. Unregistered cattle performance
+
+| Metric | t = 0.18 | t = 0.25 |
+|---|---:|---:|
+| Total unregistered images | 20 | 20 |
+| False acceptances | 4 | 2 |
+| Correct rejections | 16 | 18 |
+| False Acceptance Rate (FAR) | 20% | 10% |
+| Correct rejection rate | 80% | 90% |
+
+**t = 0.25 performs better for unregistered cattle.**
+
+It:
+- Reduces false acceptances from 4 to 2.
+- Reduces FAR by 10 percentage points.
+- Improves correct rejection rate from 80% to 90%.
+
+## 4. Performance after image-quality rejection
+
+Both experiments reject exactly 26 registered images at the image-quality stage.
+
+Therefore, 517 registered images reach the SVM.
+
+| Registered SVM outcome | t = 0.18 | t = 0.25 |
+|---|---:|---:|
+| Correctly accepted | 514 | 508 |
+| Incorrectly accepted | 1 | 1 |
+| Ambiguous | 2 | 8 |
+| Total SVM inputs | 517 | 517 |
+
+For unregistered cattle, all 20 images reach the SVM.
+
+| Unregistered SVM outcome | t = 0.18 | t = 0.25 |
+|---|---:|---:|
+| False acceptance | 4 | 2 |
+| Correct rejection | 16 | 18 |
+| Total SVM inputs | 20 | 20 |
+
+This shows the trade-off clearly: increasing the threshold rejects more uncertain predictions, including some genuine registered cattle, while reducing false acceptance of unregistered cattle.
+
+## 5. Top-K performance for ambiguous registered images
+
+| Metric | t = 0.18 | t = 0.25 |
+|---|---:|---:|
+| Eligible ambiguous images | 2 | 8 |
+| Actual ID in top-2 | 1 (50%) | 7 (87.5%) |
+| Actual ID in top-5 | 2 (100%) | 7 (87.5%) |
+| Actual ID not in top-5 | 0 | 1 |
+
+The 0.25 threshold produces more ambiguous registered cases, but the actual identity is among the top two candidates for 7 of those 8 images.
+
+This could be useful if you later introduce a VLM-based verification fallback.
+
+## 6. Final conclusion
+
+| Evaluation objective | Better threshold |
+|---|---|
+| Higher registered cattle identification rate | 0.18 |
+| Higher registered cattle coverage | 0.18 |
+| Lower registered cattle rejection | 0.18 |
+| Lower unregistered cattle FAR | 0.25 |
+| Higher unregistered cattle correct rejection | 0.25 |
+| Higher accuracy among accepted images | 0.25 |
+| Fewer incorrect overall identifications | 0.25 |
+
+### My recommendation
+
+For an **open-set cattle biometric verification system**, I would lean towards **t = 0.25** if preventing unregistered cattle from being incorrectly identified as registered cattle is your primary objective.
+
+The important improvement is:
+
+- FAR decreases from **20% to 10%**.
+- Incorrect overall acceptances decrease from **5 to 3**.
+- Accuracy among accepted images increases from **99.04% to 99.41%**.
+
+However, t = 0.18 identifies more registered cattle correctly.
+
+Neither threshold is universally better. The choice depends on whether false acceptance or rejection of genuine registered cattle is more costly in your application.
+
+**One important research consideration:** Your calibration target was FAR ≤ 5%, but the independent test FAR at t = 0.25 is 10%. This means the calibration target was not achieved on the test set. You should report this honestly rather than claiming the system guarantees a 5% FAR.
+
+Also, 20 unregistered test images are a relatively small sample, so evaluate on a larger independent unregistered cattle set before making a strong conclusion.
+
+**For your BTP report, I would present t = 0.18 and t = 0.25 as a threshold trade-off experiment, with t = 0.25 as the more conservative operating point.**

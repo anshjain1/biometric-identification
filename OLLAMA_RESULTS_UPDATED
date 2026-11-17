@@ -1,0 +1,371 @@
+
+cse@cse-OptiPlex-Tower-Plus-7010:~/.Documents/BTP(copy)$ python3 test_vlm_updated.py
+
+========== VLM TEST INPUT ==========
+Test image: /home/cse/.Documents/BTP(copy)/data/dataset_backup/test/281/IMG_2737.JPG
+Best candidate 1: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/281/IMG_2738.jpg
+Best candidate 2: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/251/IMG_2360.jpg
+
+========== VLM COMPARISON ==========
+Test image: /home/cse/.Documents/BTP(copy)/data/dataset_backup/test/281/IMG_2737.JPG
+Candidate A: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/281/IMG_2738.jpg
+Candidate B: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/251/IMG_2360.jpg
+
+VLM attempt 1/1
+Generation limit: 4096
+
+========== OLLAMA DIAGNOSTICS ==========
+Model: qwen3-vl:4b
+Done: True
+Done reason: stop
+Prompt tokens: 3314
+Generated tokens: 965
+Message content: '{"decision": "A", "reason": "Image 1 and Candidate A share similar muzzle ridge patterns, nose structure, and facial markings, while Candidate B shows significant color differences."}'
+Thinking length: 3560
+========================================
+
+========== FINAL VLM RESULT ==========
+Decision: A
+Reason: Image 1 and Candidate A share similar muzzle ridge patterns, nose structure, and facial markings, while Candidate B shows significant color differences.
+Status: completed
+======================================
+
+
+========== FINAL VLM RESULT ==========
+{'decision': 'A', 'reason': 'Image 1 and Candidate A share similar muzzle ridge patterns, nose structure, and facial markings, while Candidate B shows significant color differences.', 'model': 'qwen3-vl:4b', 'status': 'completed', 'attempts': 1}
+Actual VLM decision: A
+======================================
+
+cse@cse-OptiPlex-Tower-Plus-7010:~/.Documents/BTP(copy)$ python3 test_vlm_updated.py
+
+========== VLM TEST INPUT ==========
+Test image: /home/cse/.Documents/BTP(copy)/data/dataset_backup/test/251/IMG_2364.JPG
+Best candidate 1: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/251/IMG_2360.jpg
+Best candidate 2: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/253/IMG_2382.jpg
+
+========== VLM COMPARISON ==========
+Test image: /home/cse/.Documents/BTP(copy)/data/dataset_backup/test/251/IMG_2364.JPG
+Candidate A: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/251/IMG_2360.jpg
+Candidate B: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/253/IMG_2382.jpg
+
+VLM attempt 1/1
+Generation limit: 4096
+
+========== OLLAMA DIAGNOSTICS ==========
+Model: qwen3-vl:4b
+Done: True
+Done reason: stop
+Prompt tokens: 3375
+Generated tokens: 1894
+Message content: '{"decision": "B", "reason": "Image 1 and Candidate B share similar muzzle ridge patterns, nose texture, and facial markings, despite lighting differences."}'
+Thinking length: 7174
+========================================
+
+========== FINAL VLM RESULT ==========
+Decision: B
+Reason: Image 1 and Candidate B share similar muzzle ridge patterns, nose texture, and facial markings, despite lighting differences.
+Status: completed
+======================================
+
+
+========== FINAL VLM RESULT ==========
+{'decision': 'B', 'reason': 'Image 1 and Candidate B share similar muzzle ridge patterns, nose texture, and facial markings, despite lighting differences.', 'model': 'qwen3-vl:4b', 'status': 'completed', 'attempts': 1}
+Actual VLM decision: B
+======================================
+
+cse@cse-OptiPlex-Tower-Plus-7010:~/.Documents/BTP(copy)$ python3 test_vlm_updated.py
+
+========== VLM TEST INPUT ==========
+Test image: /home/cse/.Documents/BTP(copy)/data/dataset_backup/test/210/IMG_1912.JPG
+Best candidate 1: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/210/IMG_1905.jpg
+Best candidate 2: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/308/IMG_3050.jpg
+
+========== VLM COMPARISON ==========
+Test image: /home/cse/.Documents/BTP(copy)/data/dataset_backup/test/210/IMG_1912.JPG
+Candidate A: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/210/IMG_1905.jpg
+Candidate B: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/308/IMG_3050.jpg
+
+VLM attempt 1/1
+Generation limit: 4096
+
+========== OLLAMA DIAGNOSTICS ==========
+Model: qwen3-vl:4b
+Done: True
+Done reason: stop
+Prompt tokens: 3355
+Generated tokens: 1191
+Message content: '{"decision": "NEITHER", "reason": "The ridge patterns and dark spot positions differ significantly between Image 1 and both candidates, indicating distinct cattle."}'
+Thinking length: 4682
+========================================
+
+========== FINAL VLM RESULT ==========
+Decision: NEITHER
+Reason: The ridge patterns and dark spot positions differ significantly between Image 1 and both candidates, indicating distinct cattle.
+Status: completed
+======================================
+
+
+========== FINAL VLM RESULT ==========
+{'decision': 'NEITHER', 'reason': 'The ridge patterns and dark spot positions differ significantly between Image 1 and both candidates, indicating distinct cattle.', 'model': 'qwen3-vl:4b', 'status': 'completed', 'attempts': 1}
+Actual VLM decision: NEITHER
+======================================
+
+cse@cse-OptiPlex-Tower-Plus-7010:~/.Documents/BTP(copy)$ python3 test_vlm_updated.py
+
+========== VLM TEST INPUT ==========
+Test image: /home/cse/.Documents/BTP(copy)/data/dataset_backup/test/302/IMG_2992.JPG
+Best candidate 1: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/302/IMG_2985.jpg
+Best candidate 2: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/146/IMG_1247.jpg
+
+========== VLM COMPARISON ==========
+Test image: /home/cse/.Documents/BTP(copy)/data/dataset_backup/test/302/IMG_2992.JPG
+Candidate A: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/302/IMG_2985.jpg
+Candidate B: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/146/IMG_1247.jpg
+
+VLM attempt 1/1
+Generation limit: 4096
+
+========== OLLAMA DIAGNOSTICS ==========
+Model: qwen3-vl:4b
+Done: True
+Done reason: stop
+Prompt tokens: 3343
+Generated tokens: 1449
+Message content: '{"decision": "NEITHER", "reason": "The test image\'s left-side white marking and distinct nose ridge patterns differ from both candidates."}'
+Thinking length: 5632
+========================================
+
+========== FINAL VLM RESULT ==========
+Decision: NEITHER
+Reason: The test image's left-side white marking and distinct nose ridge patterns differ from both candidates.
+Status: completed
+======================================
+
+
+========== FINAL VLM RESULT ==========
+{'decision': 'NEITHER', 'reason': "The test image's left-side white marking and distinct nose ridge patterns differ from both candidates.", 'model': 'qwen3-vl:4b', 'status': 'completed', 'attempts': 1}
+Actual VLM decision: NEITHER
+======================================
+
+cse@cse-OptiPlex-Tower-Plus-7010:~/.Documents/BTP(copy)$ 
+
+
+
+cse@cse-OptiPlex-Tower-Plus-7010:~/.Documents/BTP(copy)$ python3 test_vlm_updated.py
+
+========== VLM TEST INPUT ==========
+Test image: /home/cse/.Documents/BTP(copy)/data/dataset_backup/test/327/IMG_3243.JPG
+Best candidate 1: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/306/IMG_3027.jpg
+Best candidate 2: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/307/IMG_3039.jpg
+
+========== VLM COMPARISON ==========
+Test image: /home/cse/.Documents/BTP(copy)/data/dataset_backup/test/327/IMG_3243.JPG
+Candidate A: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/306/IMG_3027.jpg
+Candidate B: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/307/IMG_3039.jpg
+
+VLM attempt 1/1
+Generation limit: 4096
+
+========== OLLAMA DIAGNOSTICS ==========
+Model: qwen3-vl:4b
+Done: True
+Done reason: stop
+Prompt tokens: 3353
+Generated tokens: 355
+Message content: '{"decision": "NEITHER", "reason": "Image 1 has a distinct white forehead patch absent in both candidates, indicating different cattle."}'
+Thinking length: 1336
+========================================
+
+========== FINAL VLM RESULT ==========
+Decision: NEITHER
+Reason: Image 1 has a distinct white forehead patch absent in both candidates, indicating different cattle.
+Status: completed
+======================================
+
+
+========== FINAL VLM RESULT ==========
+{'decision': 'NEITHER', 'reason': 'Image 1 has a distinct white forehead patch absent in both candidates, indicating different cattle.', 'model': 'qwen3-vl:4b', 'status': 'completed', 'attempts': 1}
+Actual VLM decision: NEITHER
+======================================
+
+cse@cse-OptiPlex-Tower-Plus-7010:~/.Documents/BTP(copy)$ 
+
+
+cse@cse-OptiPlex-Tower-Plus-7010:~/.Documents/BTP(copy)$ python3 test_vlm_updated.py
+
+========== VLM TEST INPUT ==========
+Test image: /home/cse/.Documents/BTP(copy)/data/dataset_backup/test/174/IMG_1528.JPG
+Best candidate 1: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/174/IMG_1532.jpg
+Best candidate 2: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/104/IMG_0830.jpg
+
+========== VLM COMPARISON ==========
+Test image: /home/cse/.Documents/BTP(copy)/data/dataset_backup/test/174/IMG_1528.JPG
+Candidate A: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/174/IMG_1532.jpg
+Candidate B: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/104/IMG_0830.jpg
+
+VLM attempt 1/1
+Generation limit: 4096
+
+========== OLLAMA DIAGNOSTICS ==========
+Model: qwen3-vl:4b
+Done: True
+Done reason: stop
+Prompt tokens: 3370
+Generated tokens: 770
+Message content: '{"decision": "NEITHER", "reason": "The nose ridge patterns, white patches, and facial markings differ significantly between Image 1 and both candidates."}'
+Thinking length: 2997
+========================================
+
+========== FINAL VLM RESULT ==========
+Decision: NEITHER
+Reason: The nose ridge patterns, white patches, and facial markings differ significantly between Image 1 and both candidates.
+Status: completed
+======================================
+
+
+========== FINAL VLM RESULT ==========
+{'decision': 'NEITHER', 'reason': 'The nose ridge patterns, white patches, and facial markings differ significantly between Image 1 and both candidates.', 'model': 'qwen3-vl:4b', 'status': 'completed', 'attempts': 1}
+Actual VLM decision: NEITHER
+======================================
+
+cse@cse-OptiPlex-Tower-Plus-7010:~/.Documents/BTP(copy)$ 
+
+
+
+cse@cse-OptiPlex-Tower-Plus-7010:~/.Documents/BTP(copy)$ python3 test_vlm_updated.py
+
+========== VLM TEST INPUT ==========
+Test image: /home/cse/.Documents/BTP(copy)/data/dataset_backup/test/085/IMG_0649.JPG
+Best candidate 1: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/085/IMG_0651.jpg
+Best candidate 2: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/283/IMG_2761.jpg
+
+========== VLM COMPARISON ==========
+Test image: /home/cse/.Documents/BTP(copy)/data/dataset_backup/test/085/IMG_0649.JPG
+Candidate A: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/085/IMG_0651.jpg
+Candidate B: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/283/IMG_2761.jpg
+
+VLM attempt 1/1
+Generation limit: 4096
+
+========== OLLAMA DIAGNOSTICS ==========
+Model: qwen3-vl:4b
+Done: True
+Done reason: stop
+Prompt tokens: 3314
+Generated tokens: 1546
+Message content: '{"decision": "NEITHER", "reason": "Image 1 and Candidate A (Image 2) differ in muzzle ridge prominence and nose texture, while Image 1 and Candidate B (Image 3) differ significantly in overall color and facial structure."}'
+Thinking length: 5700
+========================================
+
+========== FINAL VLM RESULT ==========
+Decision: NEITHER
+Reason: Image 1 and Candidate A (Image 2) differ in muzzle ridge prominence and nose texture, while Image 1 and Candidate B (Image 3) differ significantly in overall color and facial structure.
+Status: completed
+======================================
+
+
+========== FINAL VLM RESULT ==========
+{'decision': 'NEITHER', 'reason': 'Image 1 and Candidate A (Image 2) differ in muzzle ridge prominence and nose texture, while Image 1 and Candidate B (Image 3) differ significantly in overall color and facial structure.', 'model': 'qwen3-vl:4b', 'status': 'completed', 'attempts': 1}
+Actual VLM decision: NEITHER
+======================================
+
+cse@cse-OptiPlex-Tower-Plus-7010:~/.Documents/BTP(copy)$ 
+
+
+
+
+
+cse@cse-OptiPlex-Tower-Plus-7010:~/.Documents/BTP(copy)$ python3 test_vlm_updated.py
+
+========== VLM TEST INPUT ==========
+Test image: /home/cse/.Documents/BTP(copy)/data/dataset_backup/test/045/IMG_0317.JPG
+Best candidate 1: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/045/IMG_0311.jpg
+Best candidate 2: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/087/IMG_0665.jpg
+
+========== VLM COMPARISON ==========
+Test image: /home/cse/.Documents/BTP(copy)/data/dataset_backup/test/045/IMG_0317.JPG
+Candidate A: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/045/IMG_0311.jpg
+Candidate B: /home/cse/.Documents/BTP(copy)/data/dataset_backup/train/087/IMG_0665.jpg
+
+VLM attempt 1/1
+Generation limit: 4096
+
+========== OLLAMA DIAGNOSTICS ==========
+Model: qwen3-vl:4b
+Done: True
+Done reason: stop
+Prompt tokens: 3333
+Generated tokens: 2053
+Message content: '{"decision": "B", "reason": "Image 1 and Image 3 share similar muzzle shape, nose texture, and the presence of a blue eye tag, while Image 2 has distinct differences in muzzle structure and forehead ridge."}'
+Thinking length: 7455
+========================================
+
+========== FINAL VLM RESULT ==========
+Decision: B
+Reason: Image 1 and Image 3 share similar muzzle shape, nose texture, and the presence of a blue eye tag, while Image 2 has distinct differences in muzzle structure and forehead ridge.
+Status: completed
+======================================
+
+
+========== FINAL VLM RESULT ==========
+{'decision': 'B', 'reason': 'Image 1 and Image 3 share similar muzzle shape, nose texture, and the presence of a blue eye tag, while Image 2 has distinct differences in muzzle structure and forehead ridge.', 'model': 'qwen3-vl:4b', 'status': 'completed', 'attempts': 1}
+Actual VLM decision: B
+======================================
+
+cse@cse-OptiPlex-Tower-Plus-7010:~/.Documents/BTP(copy)$ 
+
+
+
+
+
+
+
+
+
+run_test(
+    "data/dataset_backup/test/045/IMG_0317.JPG",
+    "data/dataset_backup/train/045",
+    "data/dataset_backup/train/087",
+)->B
+
+run_test(
+    "data/dataset_backup/test/085/IMG_0649.JPG",
+    "data/dataset_backup/train/085",
+    "data/dataset_backup/train/283",
+)->neither
+
+run_test(
+    "data/dataset_backup/test/174/IMG_1528.JPG",
+    "data/dataset_backup/train/174",
+    "data/dataset_backup/train/104",
+)->neither
+
+run_test(
+    "data/dataset_backup/test/210/IMG_1912.JPG",
+    "data/dataset_backup/train/210",
+    "data/dataset_backup/train/308",
+)->NEITHER
+
+run_test(
+    "data/dataset_backup/test/251/IMG_2364.JPG",
+    "data/dataset_backup/train/251",
+    "data/dataset_backup/train/253",
+)->B
+
+run_test(
+    "data/dataset_backup/test/281/IMG_2737.JPG",
+    "data/dataset_backup/train/281",
+    "data/dataset_backup/train/251",
+)->A
+
+run_test(
+    "data/dataset_backup/test/302/IMG_2992.JPG",
+    "data/dataset_backup/train/302",
+    "data/dataset_backup/train/146",
+)->neither
+
+run_test(
+    "data/dataset_backup/test/327/IMG_3243.JPG",
+    "data/dataset_backup/train/306",
+    "data/dataset_backup/train/307",
+)->neither

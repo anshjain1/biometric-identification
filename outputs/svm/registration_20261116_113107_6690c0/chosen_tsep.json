@@ -1,0 +1,20 @@
+{
+    "t_sep": 0.25,
+    "coverage": 0.9851301115241635,
+    "accepted_acc": 1.0,
+    "far": 0.034482758620689655,
+    "cattle_level_far": 0.14285714285714285,
+    "registered_accepted": 530,
+    "unregistered_accepted": 4,
+    "unregistered_total": 116,
+    "unregistered_cattle_total": 21,
+    "conflict_rate": 0.01486988847583643,
+    "conflict_true_in_pair": 0.75,
+    "selection_reason": "target_accuracy_far_and_coverage_met",
+    "target_accepted_accuracy": 1.0,
+    "target_far": 0.05,
+    "minimum_coverage": 0.05,
+    "far_constraint_metric": "image_level_far",
+    "unregistered_validation_cattle": 21,
+    "unregistered_validation_images": 116
+}
